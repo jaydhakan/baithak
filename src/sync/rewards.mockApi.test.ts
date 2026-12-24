@@ -28,6 +28,9 @@ beforeAll(async () => {
 afterAll(() => new Promise<void>((r) => srv.close(() => r())));
 
 beforeEach(() => {
+  // The stock rotates weekly (some weeks sell no multi-colour rare) and an honour ends on 25 November, but the seed's
+  // games are dated back from now: so the day is pinned.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-18T12:00:00Z') });
   seed();
   cookie = '';
   vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
@@ -76,8 +79,6 @@ describe('the Bazaar', () => {
   });
 
   it('buys once per purchase id, and answers each refusal with its code', async () => {
-    // The stock rotates weekly and some weeks sell no multi-colour rare, so the week is pinned.
-    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-18T12:00:00Z') });
     await as('riya');
     await grant('Riya', 5000);
     const b = (await ep.bazaar()).data;
