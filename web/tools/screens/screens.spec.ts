@@ -198,7 +198,7 @@ async function clearAll(page: Page) {
 
 const resetBackend = () =>
   execFileSync('uv', ['run', 'python', '-m', 'app.cli', 'seed-demo', '--reset'], {
-    cwd: path.resolve(ROOT, '../baithak-api'),
+    cwd: path.resolve(ROOT, '../api'),
     stdio: 'ignore',
   });
 

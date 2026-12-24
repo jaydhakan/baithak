@@ -1,4 +1,7 @@
 # Local development only: Postgres 16 on host port 5433 (5432 is often taken by a local Postgres).
+# Fixed, so the volume with the dev data does not depend on the folder's name.
+name: baithak-api
+
 services:
   db:
     image: postgres:16

@@ -1,0 +1,6 @@
+# Each side has its own .gitignore; this one is for the root.
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/worktrees/

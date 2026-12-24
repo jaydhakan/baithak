@@ -70,7 +70,7 @@ test('every theme lays the bidding screen out identically, and switching keeps t
         moved.push(`${id} ${g.id} ${g.x - want[i].x},${g.y - want[i].y}`);
     });
   }
-  // Open: Yerba Sun's faces move the table's seats up ~10px (docs/codebase/TODO.md); nothing else may move.
+  // Open: Yerba Sun's faces move the table's seats up ~10px (docs/TODO.md); nothing else may move.
   expect(moved.filter((m) => !/^yerba-sun \d+ 0,-?\d+$/.test(m))).toEqual([]);
   // The bid placed before switching is still saved, and switching rewrote nothing.
   expect(saved).toContain('"bids"');

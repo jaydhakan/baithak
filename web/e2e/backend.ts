@@ -9,7 +9,7 @@ import { request, test, type Page } from '@playwright/test';
  */
 export const REAL = !!process.env.E2E_API;
 const BACKEND_DIR =
-  process.env.KACHUFUL_BACKEND_DIR ?? path.resolve(import.meta.dirname, '../../baithak-api');
+  process.env.BACKEND_DIR ?? path.resolve(import.meta.dirname, '../../api');
 
 export const ACCOUNTS = {
   admin: { email: 'admin@baithak.test', password: 'admin-demo', player: 'Jay' },

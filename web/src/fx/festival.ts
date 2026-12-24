@@ -12,7 +12,7 @@ const FIXED: Record<string, Festival> = {
 };
 
 /**
- * Lunar festivals move every year: add the next year's rows before they run out (docs/codebase/TODO.md). Diwali and
+ * Lunar festivals move every year: add the next year's rows before they run out (docs/TODO.md). Diwali and
  * Holi from publicholidays.in; Eid al-Fitr is tentative until the moon is sighted.
  */
 const LUNAR: Record<string, Festival> = {
