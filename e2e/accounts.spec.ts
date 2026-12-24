@@ -22,7 +22,7 @@ test('a wrong password says so; the right one signs in and shows the account', a
   await expect(btn(page, 'Me')).toContainText('Jay');
   await btn(page, 'Me').click();
   await expect(page.getByRole('heading', { name: 'Me', exact: true })).toBeVisible();
-  await expect(page.getByText(/admin@kachuful\.test/)).toBeVisible();
+  await expect(page.getByText(/admin@baithak\.test/)).toBeVisible();
   await expect(btn(page, 'Admin')).toBeVisible();
 });
 
@@ -134,7 +134,7 @@ test('the admin list shows a pending invite, and a new link replaces it', async 
   await btn(page, 'Admin').click();
   await adminTab(page, 'People');
   // seed-demo leaves an invite for new.player@baithak.test pending; the row opens its actions.
-  const row = page.getByRole('button', { name: /new\.player@kachuful\.test/ });
+  const row = page.getByRole('button', { name: /new\.player@baithak\.test/ });
   await expect(row).toBeVisible();
   await row.click();
   await btn(page, 'New link').click();
@@ -248,10 +248,10 @@ test('signing in from the landing page’s menu, as on a phone, comes back signe
   await expect(page).toHaveURL(/\/$/);
   await page.getByRole('button', { name: 'Menu' }).click();
   const menu = page.getByRole('dialog');
-  await expect(menu.getByRole('link', { name: /admin@kachuful\.test/ })).toBeVisible();
+  await expect(menu.getByRole('link', { name: /admin@baithak\.test/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Sign in/ })).toHaveCount(0);
   // And it survives a reload: the session was saved.
   await page.reload();
   await page.getByRole('button', { name: 'Menu' }).click();
-  await expect(menu.getByRole('link', { name: /admin@kachuful\.test/ })).toBeVisible();
+  await expect(menu.getByRole('link', { name: /admin@baithak\.test/ })).toBeVisible();
 });
