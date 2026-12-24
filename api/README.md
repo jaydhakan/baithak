@@ -9,7 +9,7 @@ played online with the server dealing), and **Ishaara**, a word game the server 
 
 FastAPI + PostgreSQL 16, Python 3.12 with uv. Same origin as the app (`/api`), cookie sessions.
 
-- **The contract:** the API as built; browse it at `/api/docs` when running. Changes are requested by the app in its `backend-requests.md`.
+- **The contract:** the API as built; browse it at `/api/docs` when running.
 - **To deploy:** push to `main`; `.github/workflows/deploy.yml` tests, uploads a release to `/srv/baithak/production`
   on the VPS, migrates and restarts `baithak-api@production`. **How to work on it:** [CLAUDE.md](CLAUDE.md).
 

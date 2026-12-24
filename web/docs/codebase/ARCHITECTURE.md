@@ -1,6 +1,6 @@
 # Architecture
 
-Baithak is an offline-first PWA hosting several table games (Kachuful, Kaali Teeri, Ishaara, Spades): Vite + React 18 + strict TypeScript + Tailwind 3 + Framer Motion. Signed out, everything lives on the device and nothing touches the network. Signed in, games sync to the backend (`../baithak-api`; the API as built is the contract).
+Baithak is an offline-first PWA hosting several table games (Kachuful, Kaali Teeri, Ishaara, Spades): Vite + React 18 + strict TypeScript + Tailwind 3 + Framer Motion. Signed out, everything lives on the device and nothing touches the network. Signed in, games sync to the backend (`../api`; the API as built is the contract).
 
 ## Layers
 

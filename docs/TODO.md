@@ -1,6 +1,6 @@
 # To do
 
-The open work for this repo, in one place. Add an item when something is left undone, and remove it when it is done
+The open work for the app (`web/`, unless an item says otherwise) and the API, in one place. Add an item when something is left undone, and remove it when it is done
 (built, tested, committed). Keep each item short: what, why it matters, and where to start.
 
 ## Performance
@@ -28,7 +28,7 @@ The name Baithak is final for now (decided 2026-11-13). The full platform plan i
 `git show 394db84:docs/PLATFORM-PLAN.md`.
 
 - **Art:** theme-aware tile art beyond the landing tiles, and Kachuful's preview image redrawn (plan §7).
-- **Renamed to Baithak 2026-12-07:** repos `baithak-web` / `baithak-api`, cookie `session`, header
+- **Renamed to Baithak 2026-12-07:** cookie `session`, header
   `X-Requested-With: fetch`, database `baithak_production`. On-device keys (`kachuful.*`) and the game kind stay.
 
 ## Seat invites
@@ -100,7 +100,7 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
     phone sizes, Sunset Glass only): check it on a real phone in all four themes. At 320 px the hand's card strips
     are about 20 px, against the plan's 25 (the responsive spec allows strips under 44 px, plan §10).
   - **"Your turn" on Spades' home:** the backend's `SpTableSummaryOut` has no `turn`, so the home list can't show
-    it. That needs a `backend-requests.md` entry.
+    it. That needs an API change.
 - **Spades playtest fixes, built 2026-11-19 (nothing checked on a real phone):**
   - Play a real four-phone game on iPhone and Android: the freeze fixes (resync on return, 15 s watchdog, summary
     closing on the next deal), tap-to-play, the bid pad on a short phone, and the win/loss lines.

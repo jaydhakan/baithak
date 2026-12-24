@@ -1,6 +1,8 @@
-# AI Agent Rules
+# The API: working notes
 
-Backend for Baithak (https://play.vectanix.com), the scorekeepers for Kachuful, Kaali Teeri, Spades and Ishaara: invite-only accounts, sync of games played offline, a global player registry, leaderboards, stats, achievements, live and recap links. The API as built (its routes and schemas, `/api/docs` when running) is the contract shared with the app. Every change to it comes from the app repo's `backend-requests.md` (see Delivery). There is no `plan-backend.md`, `HANDOFF.md` or `DEPLOY.md` (removed 2026-11-01); don't recreate them.
+The rules for both sides are in [`../CLAUDE.md`](../CLAUDE.md); this file adds the API's own.
+
+Backend for Baithak (https://play.vectanix.com), the scorekeepers for Kachuful, Kaali Teeri, Spades and Ishaara: invite-only accounts, sync of games played offline, a global player registry, leaderboards, stats, achievements, live and recap links. The API as built (its routes and schemas, `/api/docs` when running) is the contract shared with the app. There is no `plan-backend.md`, `HANDOFF.md` or `DEPLOY.md` (removed 2026-11-01); don't recreate them.
 
 ## Stack - what this is NOT
 - **Python 3.12 (uv) + FastAPI + Pydantic v2 + SQLAlchemy 2 async/asyncpg + Alembic + PostgreSQL 16 (`citext`, `pg_trgm`) + argon2-cffi + pytest/httpx/hypothesis + ruff + mypy --strict.** Pillow and segno for images and QR codes; python-dotenv loads a local `.env`.
@@ -13,7 +15,7 @@ Backend for Baithak (https://play.vectanix.com), the scorekeepers for Kachuful, 
 - `make dev` starts Postgres 16 (Docker Compose, host port 5433) and the API with reload; `make migrate` = `uv run alembic upgrade head`. Tests use the same container (`baithak_test` database).
 - `app/settings.py` loads `.env` with python-dotenv when the file exists; real environment variables win. No `--env-file` flags needed.
 - `uv run pytest -k "pattern"` for a subset. Performance: `make load` once (the load dataset in the dev database), then `make perf` (budgets in `tests/perf`; report in `var/perf-report.json`).
-- Golden fixtures: copy the app's `contract/fixtures/*.json` into `tests/fixtures/` and update `tests/fixtures/VERSION.md`.
+- Golden fixtures: copy `../web/contract/fixtures/*.json` into `tests/fixtures/` and update `tests/fixtures/VERSION.md`.
 - Jobs: `uv run python -m app.cli <command>` (`auto-end` (also abandons Ishaara games and ends open Spades tables idle for 2 h), `close-day` and `close-season` (every game unless `--game`; `--since` backfills), `close-nights [--all]` (every 30 min: close nights whose last game ended 3 h ago; `--all` backfills quietly, then `recompute-sikke`), `recompute-achievements --game <game>` (idempotent rebuild), `recompute-crowns [--game <game>] [--dry-run]` (idempotent rebuild of every game's crowns, no feed items; run once at deploy, before `recompute-sikke`), `recompute-milestones [--dry-run]` (idempotent rebuild of the group milestones and firsts, no feed items; run once at deploy), `recompute-sikke [--dry-run]` (idempotent rebuild of every player's Sikke, bounties included; run once at deploy), `prune`, `prune-empty`, `backup`, `seed-admin`, `seed-demo`, `seed-load`). `prune-empty` is a one-off (2026-11-06): it deletes games stored before the rule that a game with no round done leaves no trace; `--dry-run` only counts.
 - Runtime (systemd `baithak-api@production`, releases under `/srv/baithak/production`) runs `.venv/bin/python -m app`, never `uv run` or a shell. `app/__main__.py` passes the `"app.bootstrap.app:app"` string to uvicorn (workers + `proxy_headers` from settings) and never imports the app object.
 
@@ -105,7 +107,7 @@ logger = get_logger(__name__)
 - Logs are structured JSON lines. Levels: `info` (lifecycle), `warning` (recoverable), `error` (failures, `exc_info=True`), `debug` (traces). No `print` (ruff `T20`).
 - Never log passwords, tokens, cookies or `Authorization`/`Cookie` headers. All masking lives in `app/logger.py` (`SENSITIVE_KEYS`); add new names there, never a second list.
 - Raise `ApiError` - one handler maps it to `{code, message, ...extra}`. Request validation becomes `422 invalid {fields}`; anything unhandled becomes `500 internal` with no stack trace or SQL in the body.
-- Error codes are `snake_case` and come from the contract (`name_taken`, `stale`, `weak_password`, ...). A new code is a contract change: it must be in `backend-requests.md` first.
+- Error codes are `snake_case` and come from the contract (`name_taken`, `stale`, `weak_password`, ...). A new code is a contract change: say so before adding it.
 - Always raise or propagate - never swallow. No bare `except`, no blind `except Exception` (ruff `BLE`) except at the one 500 handler and in best-effort jobs, which log it.
 
 ## Database
@@ -154,7 +156,6 @@ logger = get_logger(__name__)
 - Docstrings: one line on public functions, methods and routes (routes' docstrings show in `/api/docs`). Add a short paragraph only when behaviour isn't obvious; no `Args:`/`Returns:` blocks - the type hints say that.
 - Comments: 1-3 lines, non-obvious *why* only. No commented-out code.
 - Async for all I/O. CPU-heavy work (OG images) goes through `render.run_in_thread()`.
-- **No temporary fixes.** Fix the root cause or say where the fix belongs.
 
 ## Jobs
 - One module per command in `app/jobs/`, called by `app/cli.py`, scheduled by systemd timers in `deploy/`. Jobs reuse services; they never duplicate a use case.
@@ -168,14 +169,9 @@ logger = get_logger(__name__)
 - `tests/perf` (marker `perf`) holds the performance budgets; it must stay under them.
 
 ## Delivery
-- **Git: work on `main` only and push to `origin main`** (Jay's standing instruction, 2026-10-31). No branches, no PRs.
-- Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `chore:`, `docs:`, `ci:`), one feature or concern each; never mix a refactor with a behaviour change. **No co-author trailer.**
+- Touch only the files a change needs and mirror existing patterns. Never mix a refactor with a behaviour change.
 - Never deploy to production, run `seed-admin` on production, or touch CI secrets unless Jay asks.
-- **Changes come from `backend-requests.md`**, at the root of the app repo (`../baithak-web`): the one working doc for any API change, saying what is needed and why. Once it exists, build the backend side here in the same task, exactly what it asks and nothing more. If it is wrong or missing something, stop and tell Jay; never change the contract silently.
-- **Working docs are temporary:** when the feature is done in both repos (built, tested, committed), delete `backend-requests.md` and the task's plan docs. Never commit them, and don't keep any other changelog or handoff file.
-- Touch only the files a change needs and mirror existing patterns. If a change touches more than ~3 files, outline the plan first.
 - **Progress:** after every milestone, tell Jay where the build stands as a percentage, using these weights (cumulative): B0 5% · B1 15% · B2 23% · B3 33% · B4 45% · B5 59% · B6 71% · B7 80% · B8 90% · B9 96% · B10 100%.
-- **Parallel agents:** whenever pieces of work don't conflict (different modules, migrations vs routes, tests vs fixtures), run them as parallel subagents (2, 4 or 6 at once). Give each a narrow brief with the files it owns, and review what each returns before building on it.
 - Jay deploys. There is **no staging** (2026-11-01): one production environment, and every push to `main` deploys there after CI, so `make verify` must be green before every push. `deploy/` and `.github/workflows/` are the source of truth for how it runs; keep them in step with any change that affects deployment, and tell Jay what he must do on the VPS.
 
 ## Pre-Submit Checklist
@@ -185,11 +181,11 @@ logger = get_logger(__name__)
 4. Fixed query count; hot queries indexed with an `EXPLAIN` test; no `payload` reads on lists
 5. Tests for happy path, each error code, each permission rule
 6. No secrets, tokens or passwords in code or logs; logging levels sensible
-7. Minimal scope, no surprise files; done items in `backend-requests.md` ticked
+7. Minimal scope, no surprise files
 8. Anything stubbed, mocked or unverified is said plainly
 
 ## Definition of Done
-- `make verify` is green, everything `backend-requests.md` asked for is built and tested, and anything stubbed, mocked or unverified is said plainly. Production is deployed by Jay; until he confirms it, say the deploy is unverified.
+- `make verify` is green, everything the task asked for is built and tested, and anything stubbed, mocked or unverified is said plainly. Production is deployed by Jay; until he confirms it, say the deploy is unverified.
 
 ## Debugging
 - Use `logger.debug(...)` and remove noisy logs before committing; never `print`.
