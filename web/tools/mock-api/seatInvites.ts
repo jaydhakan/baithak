@@ -1,5 +1,5 @@
 /**
- * Seat invites and the per-user stream for the in-memory API (backend-requests.md §1–§2). Kinds plug in their own
+ * Seat invites and the per-user stream for the in-memory API. Kinds plug in their own
  * rules (`registerSeatKind`): Ishaara here, Spades once its tables exist. Expiry is worked out on read, as the server
  * does; a test clock (`POST /api/__mock/seat-invites/clock`) can move past the 30 minutes.
  */

@@ -2,7 +2,6 @@ import { completeSets, ITEMS, itemOf, LEVEL_GIFTS, priceOf, SETS } from './catal
 import { SLOTS } from './types';
 
 describe('wardrobe catalogue', () => {
-  // backend-requests.md §3 says 44 but its table lists 45; the table is the contract.
   it("has the table's 45 items, unique, in every slot", () => {
     expect(ITEMS).toHaveLength(45);
     expect(new Set(ITEMS.map((i) => i.id)).size).toBe(45);

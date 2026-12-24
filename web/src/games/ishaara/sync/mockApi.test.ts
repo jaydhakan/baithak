@@ -12,7 +12,7 @@ import type { IshaaraGameOut } from './types';
 
 /**
  * Ishaara against tools/mock-api over real HTTP, signed in as three accounts (Jay hosts, Riya and Kabir give clues):
- * checks the mock's routes follow backend-requests.md and the app's client agrees with them.
+ * checks the mock's routes follow the API's contract and the app's client agrees with them.
  */
 let srv: Server;
 let base = '';

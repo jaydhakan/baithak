@@ -1,5 +1,5 @@
 /**
- * Ishaara's routes for the in-memory API (backend-requests.md §3–§5): the server runs the game, so this module holds
+ * Ishaara's routes for the in-memory API: the server runs the game, so this module holds
  * each game's key apart from its public state and runs every action through the app's domain. Its clock can be moved
  * on (`POST /api/__mock/ishaara/clock`) so e2e can pass the timer, undo and skip windows without waiting.
  */

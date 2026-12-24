@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ITEMS, LEVEL_GIFTS, PRICES, VARIANT_PRICE } from './catalog';
 
 /**
- * The Wardrobe catalogue for the backend (backend-requests.md §3): `EXPORT_FIXTURES=1 npx vitest run
+ * The Wardrobe catalogue for the backend: `EXPORT_FIXTURES=1 npx vitest run
  * src/wardrobe/catalog.export.test.ts` rewrites the file; otherwise the committed file must still match.
  */
 const DIR = path.resolve(import.meta.dirname, '../../contract/fixtures');

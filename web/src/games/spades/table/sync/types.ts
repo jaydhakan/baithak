@@ -18,7 +18,7 @@ export interface SpPutResp {
   rev: number;
   earned: unknown[];
   remap?: Record<string, string> | null;
-  /** Titles, bounties and milestones this write moved (backend-requests §1, §6); left out by an older server. */
+  /** Titles, bounties and milestones this write moved; left out by an older server. */
   status?: GameStatus;
 }
 

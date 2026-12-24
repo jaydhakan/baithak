@@ -3,7 +3,7 @@ import type { GameId } from '@/platform/route';
 import type { GameStatus } from './types';
 
 /**
- * What the server says moved (backend-requests §6, §7): crowns and bounties per game write, from the upload's
+ * What the server says moved: crowns and bounties per game write, from the upload's
  * response on the table device and from the user stream on every other phone; and nights that just closed.
  */
 export interface StatusNews extends GameStatus {

@@ -1,5 +1,5 @@
 /**
- * App-wide milestones for the in-memory API (backend-requests.md §6): group counts of finished games (all kinds and
+ * App-wide milestones for the in-memory API: group counts of finished games (all kinds and
  * per game) and the one first the mock can see (a Kachuful game of 10+). Derived from the finished games after every
  * write; the seed's are there silently. Test control: `POST /api/__mock/milestone` makes one now, or with
  * `{ next: true }` on the next finished game, so an upload's `status.milestones` carries it.

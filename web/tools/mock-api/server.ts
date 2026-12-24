@@ -1463,7 +1463,7 @@ on('PUT', '/api/kaali-teeri/games/:id', ({ m, body, me }) => {
   });
   db.version++;
   notify(m[0], 'game', liveBody(db.ktGames.get(m[0])!), w.rev);
-  // The mock moves no Kaali Teeri titles on a write; milestones it does (backend-requests §1, §6).
+  // The mock moves no Kaali Teeri titles on a write; milestones it does.
   const status = { changes: [], bounties: [], milestones: sweepMilestones() };
   return { rev: w.rev, earned: [], status, ...(Object.keys(remap).length && { remap }) };
 });
@@ -1858,7 +1858,7 @@ on('GET', '/api/places', ({ url }) => {
   const f = factsWithout(url.searchParams.get('excludeGame'));
   return { games: placedGames(f).sort((a, b) => b.endedAt - a.endedAt) };
 });
-// Crowns (backend-requests §6), the medals' part only: the Sitara and the Legend are left to the real server.
+// Crowns, the medals' part only: the Sitara and the Legend are left to the real server.
 // Bounties are the Taj's: whoever finished above the Badshah at a table of 3+, once per holder (a week, there).
 const MEDALS = ['medal1', 'medal2', 'medal3'] as const;
 type Held = Record<(typeof MEDALS)[number], string[]>;
@@ -2497,7 +2497,7 @@ seatInviteRoutes({
   seatings: allSeatings,
 });
 
-// Wardrobe, Bazaar, gifts and milestones (backend-requests §3–§6).
+// Wardrobe, Bazaar, gifts and milestones.
 const rewardsKit = {
   on,
   err,

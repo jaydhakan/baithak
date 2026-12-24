@@ -1,5 +1,5 @@
 /**
- * Gifts for the in-memory API (backend-requests.md §5): an item sent to someone in the sender's circle, paid from the
+ * Gifts for the in-memory API: an item sent to someone in the sender's circle, paid from the
  * sender's balance and owned by the receiver at once. Opening only marks it shown, and posts the feed item.
  */
 import type { Gift } from '../../src/sync/types';

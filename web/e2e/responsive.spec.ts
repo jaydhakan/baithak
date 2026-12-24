@@ -215,7 +215,7 @@ async function seatIsh(page: Page, name: string) {
 }
 
 /**
- * Ishaara's open audit findings (docs/DESIGN-AUDIT-PLAN.md), each with the sizes it shows at. Anything else fails
+ * Ishaara's open audit findings, each with the sizes it shows at. Anything else fails
  * the test; so does a listed bug that no longer shows, so the fix must delete its line here.
  */
 const ISH_KNOWN: { id: string; re: RegExp; at: string[] }[] = [];

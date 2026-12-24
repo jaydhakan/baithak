@@ -19,7 +19,7 @@ export const ONLINE_MS = 60_000;
 
 const enc = encodeURIComponent;
 
-/** One function per seat-invite route (backend-requests.md §1.3); writes carry the CSRF header through api.ts. */
+/** One function per seat-invite route; writes carry the CSRF header through api.ts. */
 export const seatEp = {
   mine: () => get<{ items: SeatInvite[]; serverNow: number }>('/seat-invites'),
   circle: () => get<{ items: CircleMember[] }>('/me/circle'),

@@ -11,7 +11,7 @@ type Other = Exclude<GameId, 'kachuful'>;
 type Summary = (id: string) => PlayerSummary;
 
 /**
- * Medals, Aaj ka Sitara, the Legend and places for every game but Kachuful (backend-requests §1), from each game's
+ * Medals, Aaj ka Sitara, the Legend and places for every game but Kachuful, from each game's
  * finished seats: the month by win rate with its `seasonMin`, today's wins, and closed seasons' champions.
  */
 const factsOf = (m: GameMock, ctx: MockCtx, exclude: string | null): PlayerGameFact[] =>

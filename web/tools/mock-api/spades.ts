@@ -182,7 +182,7 @@ export function spadesRoutes(k: SpadesKit) {
     if (bad) throw err(422, 'invalid_game', { ...bad });
     const rec = put(w, prev?.ownerId ?? me!.id, h, prev);
     k.changed(rec);
-    // The mock moves no Spades titles on a write; milestones it does (backend-requests §1, §6).
+    // The mock moves no Spades titles on a write; milestones it does.
     const status = { changes: [], bounties: [], milestones: sweepMilestones() };
     return { rev: w.rev, earned: [], status, ...(Object.keys(remap).length && { remap }) };
   });

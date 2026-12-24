@@ -11,7 +11,7 @@ import type {
 } from '../../domain';
 import type { Look } from '@/people';
 
-/** The /api/spades/tables/* shapes (backend-requests.md §4). Times are epoch ms. */
+/** The /api/spades/tables/* shapes. Times are epoch ms. */
 
 /** A seat's pending seat invite, as `SpViewOut.invites` carries it. */
 export interface SpSeatInviteOut {

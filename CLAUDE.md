@@ -2,12 +2,12 @@
 
 Baithak (https://play.vectanix.com) is a set of mobile-first scorekeepers for table games. One repo, two sides:
 
-| Folder              | What                                                              | Its own rules                        |
-| ------------------- | ----------------------------------------------------------------- | ------------------------------------ |
-| `web/`              | the app: Vite, React 18, TypeScript (npm)                         | [`web/CLAUDE.md`](web/CLAUDE.md)     |
-| `api/`              | the backend: FastAPI, PostgreSQL 16, Python 3.12 (uv)             | [`api/CLAUDE.md`](api/CLAUDE.md)     |
-| `docs/TODO.md`      | the one to-do list                                                |                                      |
-| `.github/workflows` | `web-ci.yml`, `api-ci.yml` and `deploy.yml`, which calls the two  |                                      |
+| Folder              | What                                                             | Its own rules                    |
+| ------------------- | ---------------------------------------------------------------- | -------------------------------- |
+| `web/`              | the app: Vite, React 18, TypeScript (npm)                        | [`web/CLAUDE.md`](web/CLAUDE.md) |
+| `api/`              | the backend: FastAPI, PostgreSQL 16, Python 3.12 (uv)            | [`api/CLAUDE.md`](api/CLAUDE.md) |
+| `docs/TODO.md`      | the one to-do list                                               |                                  |
+| `.github/workflows` | `web-ci.yml`, `api-ci.yml` and `deploy.yml`, which calls the two |                                  |
 
 Read the side's own file before working in it. Run each side's commands from its folder; there is no root `package.json`.
 

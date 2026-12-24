@@ -7,7 +7,7 @@ import { ep } from './endpoints';
 import type { Player, WireGame } from './types';
 
 /**
- * The Wardrobe, the Bazaar, gifts and milestones (backend-requests.md §3–§6) on tools/mock-api over real HTTP with
+ * The Wardrobe, the Bazaar, gifts and milestones on tools/mock-api over real HTTP with
  * the app's client: the mock follows the doc and the client agrees with it.
  */
 let srv: Server;

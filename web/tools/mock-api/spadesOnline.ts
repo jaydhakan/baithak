@@ -1,5 +1,5 @@
 /**
- * Spades online tables for the in-memory API (backend-requests.md §4): the server runs the game, so this module holds
+ * Spades online tables for the in-memory API: the server runs the game, so this module holds
  * each table's private hands apart from its public state and runs every action through the app's domain. Each
  * follower gets its own frame (only its own hand). Test controls: `POST /api/__mock/spades/seed` makes the shuffles
  * repeatable, and `POST /api/__mock/spades/clock` moves the clock on so a turn timer can pass at once.
@@ -62,7 +62,7 @@ export interface SpadesKit {
   RAW: symbol;
   players(): Player[];
   photoUrl(playerId: string | null): string | null;
-  /** What the player wears (backend-requests §3), carried next to the photo. */
+  /** What the player wears, carried next to the photo. */
   look?(playerId: string): Look | null;
   page<T>(items: T[], cursor: unknown, limit?: number): { items: T[]; nextCursor: string | null };
 }
@@ -456,7 +456,7 @@ export function spadesOnlineRoutes(k: SpadesKit) {
 
   on('POST', '/api/spades/tables/:id/actions', ({ m, me, body }) => act(find(m[0]), me!, body));
 
-  // The phone's own "I'm here" (backend-requests S3); the mock's absence comes from its streams, so it only answers.
+  // The phone's own "I'm here"; the mock's absence comes from its streams, so it only answers.
   on('POST', '/api/spades/tables/:id/seen', ({ m }) => {
     find(m[0]);
     return null;

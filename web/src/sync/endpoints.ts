@@ -223,7 +223,7 @@ export const ep = {
   /** Kachuful's medals as they stood before `excludeGame` (the game at the table). */
   medals: (excludeGame: string, o?: CallOpts) =>
     call<MedalsResp>('GET', '/medals' + query({ excludeGame }), undefined, o),
-  /** Another game's medals as they stood before `excludeGame`, ranked on win rate (backend-requests §1). */
+  /** Another game's medals as they stood before `excludeGame`, ranked on win rate. */
   gameMedals: (game: Exclude<GameId, 'kachuful'>, excludeGame: string, o?: CallOpts) =>
     call<GameMedalsResp>('GET', '/medals' + query({ game, excludeGame }), undefined, o),
   // Sikke (rewards plan §9)
@@ -232,7 +232,7 @@ export const ep = {
     get<Page<SikkeEntry>>(`/players/${id}/sikke/entries`, { cursor, limit: 50 }),
   gameSikke: (gameId: string, o?: CallOpts) =>
     call<GameSikkeResp>('GET', `/games/${gameId}/sikke`, undefined, o),
-  // Wardrobe, Bazaar, gifts and milestones (backend-requests §3–§6). Ids for writes come from the caller, so a resend never buys twice.
+  // Wardrobe, Bazaar, gifts and milestones. Ids for writes come from the caller, so a resend never buys twice.
   wardrobe: (o?: CallOpts) => call<WardrobeResp>('GET', '/me/wardrobe', undefined, o),
   putLook: (look: Look) => put<Look>('/me/wardrobe/look', look),
   putSavedLook: (slot: number, name: string, look: Look) =>
@@ -250,7 +250,7 @@ export const ep = {
   myGifts: (cursor: string | null) => get<Page<Gift>>('/me/gifts', { cursor, limit: 50 }),
   milestones: (cursor: string | null) =>
     get<Page<MilestoneOut>>('/milestones', { cursor, limit: 50 }),
-  // Crowns and nights (backend-requests §6, §7)
+  // Crowns and nights
   crowns: (o?: CallOpts, game: GameId = 'kachuful') =>
     call<CrownsResp>('GET', '/crowns' + query({ game }), undefined, o),
   crownReigns: (kind: CrownKind, cursor: string | null, sort: 'recent' | 'defences' = 'recent') =>

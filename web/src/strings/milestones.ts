@@ -1,4 +1,4 @@
-/** Firsts and group milestones (backend-requests §6), and a gift opened at the table (§5). */
+/** Firsts and group milestones, and a gift opened at the table (§5). */
 const GAME: Record<string, string> = {
   kachuful: 'Kachuful',
   spades: 'Spades',

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { Gift, MilestoneOut } from './types';
 
 /**
- * Gifts and milestones the server just told this phone about (backend-requests §5, §6): gifts from the user stream,
+ * Gifts and milestones the server just told this phone about: gifts from the user stream,
  * milestones from this device's own upload (`status.milestones`) and from the stream on every other phone.
  */
 export interface MilestoneNews extends MilestoneOut {

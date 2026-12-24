@@ -1,5 +1,5 @@
 """Spades table mode (kind `spades`): the uploaded SpGame's shape, summaries, and the boards and
-stats that read both Spades kinds (backend-requests §5)."""
+stats that read both Spades kinds."""
 
 import uuid
 from typing import Any, Literal

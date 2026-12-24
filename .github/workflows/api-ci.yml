@@ -3,7 +3,7 @@ name: API CI
 # main is verified by the deploy workflow, which calls this one first.
 on:
   pull_request:
-    paths: ['api/**', '.github/workflows/api-ci.yml']
+    paths: ["api/**", ".github/workflows/api-ci.yml"]
   workflow_call:
 
 permissions:

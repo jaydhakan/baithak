@@ -6,7 +6,7 @@ const list = (names: string[]) =>
   names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} & ${names.at(-1)}`;
 
 /**
- * The server's crown changes and bounties (backend-requests §6, REWARDS-PLAN §6.4): the banner on the other
+ * The server's crown changes and bounties: the banner on the other
  * phones at the table, the winner screen's bounty chips, the feed and round 1's bounty line.
  */
 export const crowns = {

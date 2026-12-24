@@ -138,7 +138,7 @@ export interface WinDay {
 export const SITARA_MIN_GAMES = 2;
 
 /**
- * Aaj ka Sitara in a win-rate game (backend-requests §1): the most wins today, then the most games, among players
+ * Aaj ka Sitara in a win-rate game: the most wins today, then the most games, among players
  * with 2+ games today and at least one win. Ties share it.
  */
 export function sitaraByWins(day: WinDay): string[] {

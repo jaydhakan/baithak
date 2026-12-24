@@ -9,7 +9,7 @@ import { useSyncExternalStore } from 'react';
 export type SeatInviteKind = 'spades-online' | 'ishaara';
 export type SeatInviteStatus = 'pending' | 'accepted' | 'declined' | 'cancelled' | 'expired';
 
-/** `SeatInviteOut` (backend-requests.md §1.3). */
+/** `SeatInviteOut`. */
 export interface SeatInvite {
   id: string;
   kind: SeatInviteKind;

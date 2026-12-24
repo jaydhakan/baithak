@@ -19,7 +19,7 @@ import type {
 const IS = '/ishaara';
 const enc = encodeURIComponent;
 
-/** One function per Ishaara route (backend-requests.md §3); writes carry the CSRF header through api.ts. */
+/** One function per Ishaara route; writes carry the CSRF header through api.ts. */
 export const ishEp = {
   create: (b: CreateIshaara) => post<IshaaraGameOut>(`${IS}/games`, b),
   game: (id: string, o?: CallOpts) => get<IshaaraGameOut>(`${IS}/games/${enc(id)}`, {}, o),

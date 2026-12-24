@@ -1,4 +1,4 @@
-"""Spades online tables (kind `spades-online`): the server runs the game (backend-requests §4).
+"""Spades online tables (kind `spades-online`): the server runs the game.
 
 The table on the wire is the domain's SpPublic as one viewer may see it (`viewFor`); hands are
 only ever in `me.hand`, and only the viewer's own.

@@ -5,7 +5,7 @@ import { NIGHT_FRESH_MS, NIGHT_GAP_MS, nightOf } from './night';
 import { buildFacts } from './timeline';
 
 /**
- * The night's golden fixtures for the backend's `close-nights` (backend-requests §7): `EXPORT_FIXTURES=1 npx vitest
+ * The night's golden fixtures for the backend's `close-nights`: `EXPORT_FIXTURES=1 npx vitest
  * run src/games/kachuful/domain/night.export.test.ts` rewrites them; otherwise the committed file must still match.
  */
 const DIR = path.resolve(import.meta.dirname, '../../../../contract/fixtures');

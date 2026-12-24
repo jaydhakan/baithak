@@ -3,7 +3,7 @@
 The rules for both sides are in [`../CLAUDE.md`](../CLAUDE.md); this file adds the app's own.
 
 Baithak: mobile-first scorekeepers for table games, used by people at a card table. A landing page at `/`; each game at
-its own path (`/kachuful`, `/kaali-teeri`, `/ishaara`), registered in `src/platform/catalog.ts`. Signed out, everything lives on the device (`localStorage` for the current game, IndexedDB for the archive) and nothing touches the network. Signed in (invite only), games sync to the FastAPI backend in `../api`.
+its own path (`/kachuful`, `/kaali-teeri`, `/spades`, `/ishaara`), registered in `src/platform/catalog.ts`. Signed out, everything lives on the device (`localStorage` for the current game, IndexedDB for the archive) and nothing touches the network. Signed in (invite only), games sync to the FastAPI backend in `../api`.
 
 Conventions are written down: [`CONTRIBUTING.md`](docs/codebase/CONTRIBUTING.md) (PR checklist, naming, comments, testing), [`docs/codebase/ARCHITECTURE.md`](docs/codebase/ARCHITECTURE.md) (layering, state, persistence), [`docs/codebase/DESIGN-SYSTEM.md`](docs/codebase/DESIGN-SYSTEM.md) (tokens). Open work is in [`../docs/TODO.md`](../docs/TODO.md).
 
@@ -17,7 +17,7 @@ Only `package-lock.json` exists. Node 20+. `npm run typecheck` covers all of `sr
 
 ## E2E tests
 
-`npm run test:e2e` runs on half the CPU cores and takes about 3 minutes. Measured 2026-11-13 at 222 tests: all pass on 3 and on 5 workers. On a busy machine a slow test can still time out (30s test, 5s `expect`): rerun only the failures, one at a time, with `npx playwright test --last-failed --workers=1`. If a test still fails alone, it's real. CI retries once (`retries: 1` in `playwright.config.ts`).
+`npm run test:e2e` runs about 350 tests on half the CPU cores. CI runs it in four parts, in about 12 minutes. On a busy laptop a slow test can still time out (30s test, 5s `expect`): rerun only the failures, one at a time, with `npx playwright test --last-failed --workers=1`. If a test still fails alone, it's real. CI retries once (`retries: 1` in `playwright.config.ts`).
 
 - The suite runs with reduced motion. A test of something that only happens with motion on (the deal's cards, confetti, the winner reveal) sets `test.use({ reducedMotion: 'no-preference' })`.
 - Seed a saved game with `openSeeded` (`e2e/fixtures.ts`), never by writing `localStorage` under a running app: the app saves on every change and would overwrite the seed.
@@ -49,7 +49,7 @@ Ishaara is the server's game: signed in and online only; the key reaches only a 
 
 - **Design tokens only.** No hex colours in components (lint enforces it) and no off-scale font sizes.
 - **Saved data is sacred:** keep keys and shapes; add a migration instead of editing a shape.
-- **Clean up generated output before finishing a task.** Git ignores these, so they grow unseen (they reached 10 GB once): `reports/responsive/raw/` (the e2e audit's screenshots; a full-matrix run is about 1 GB, and each `RESPONSIVE_LABEL` keeps its own copy), `screenshots/`, `test-results/`, `playwright-report/` and `reports/lighthouse/*.json|html`. Delete any labelled run, screenshot set or trace you made once you have what you need from it; only `reports/responsive/raw/current` may stay. Never commit one-off audits, before/after images or reference material: findings go in the PR or `docs/TODO.md`.
+- **Clean up generated output before finishing a task.** Git ignores these, so they grow unseen (they reached 10 GB once): everything in `reports/`, above all `reports/responsive/raw/` (the e2e audit's screenshots; a full-matrix run is about 1 GB, and each `RESPONSIVE_LABEL` keeps its own copy), `screenshots/`, `test-results/` and `playwright-report/`. Delete any labelled run, screenshot set or trace you made once you have what you need from it; only `reports/responsive/raw/current` may stay. Never commit one-off audits, before/after images or reference material: findings go in the PR or `docs/TODO.md`.
 - Every screen needs loading, empty, no-results and error states where data can be missing.
 - Accessibility is part of done: real buttons and labels, keyboard and focus handling, visible focus rings, 44px targets.
 - Animate only `transform` and `opacity`; every animation has a reduced-motion fallback.

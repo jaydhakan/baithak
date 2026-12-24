@@ -58,7 +58,7 @@ export interface PlayerRec {
   email?: string | null;
   /** The server's photo for this player (versioned, cached forever); none means the emoji. */
   photoUrl?: string | null;
-  /** What they wear, from the server (backend-requests §3); none means the plain avatar. */
+  /** What they wear, from the server; none means the plain avatar. */
   look?: Look | null;
   firstName?: string | null;
   lastName?: string | null;

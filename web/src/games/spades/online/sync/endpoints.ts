@@ -13,7 +13,7 @@ import type {
 const T = '/spades/tables';
 const enc = encodeURIComponent;
 
-/** One function per Spades online route (backend-requests.md §4.2); writes carry the CSRF header through api.ts. */
+/** One function per Spades online route; writes carry the CSRF header through api.ts. */
 export const spEp = {
   create: (b: CreateTableIn) => post<SpViewOut>(T, b),
   byCode: (code: string) => get<{ id: string }>(`${T}/by-code/${enc(code)}`),

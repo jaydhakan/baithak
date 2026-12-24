@@ -1,4 +1,4 @@
-/** The Wardrobe's shapes (backend-requests.md §3). Type-only, so anything may import it at no cost. */
+/** The Wardrobe's shapes. Type-only, so anything may import it at no cost. */
 
 export const SLOTS = ['outfit', 'headwear', 'neckwear', 'frame', 'aura', 'badge', 'title'] as const;
 export type Slot = (typeof SLOTS)[number];

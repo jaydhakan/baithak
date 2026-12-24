@@ -10,7 +10,7 @@ import { reasonOf, spEp, viewOfError } from './endpoints';
 import type { SpViewOut } from './types';
 
 /**
- * Spades online against tools/mock-api over real HTTP, as four accounts: checks the mock follows backend-requests.md
+ * Spades online against tools/mock-api over real HTTP, as four accounts: checks the mock follows the API's contract
  * §4 and the app's client agrees with it, down to each seat seeing only its own hand.
  */
 let srv: Server;

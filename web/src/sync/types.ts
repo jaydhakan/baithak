@@ -55,7 +55,7 @@ export interface Player {
   anonymised?: boolean;
   /** Other names the same person plays under (one email, one person); missing from an older server. */
   aliases?: PlayerAlias[];
-  /** What they wear (backend-requests §3); null when never set, missing from an older server. */
+  /** What they wear; null when never set, missing from an older server. */
   look?: Look | null;
   createdAt: number;
   updatedAt: number;
@@ -258,7 +258,7 @@ export interface MedalsResp {
 }
 
 /**
- * GET /api/medals?game= for every game but Kachuful (backend-requests §1): the month's win-rate standings without the
+ * GET /api/medals?game= for every game but Kachuful: the month's win-rate standings without the
  * game at the table, last month's top three, and today's wins for Aaj ka Sitara.
  */
 export interface GameMedalsResp {
@@ -355,11 +355,11 @@ export interface PutGameResp {
   rev: number;
   earned: Achievement[];
   remap?: Record<string, string>;
-  /** Crowns that moved and bounties paid by this write (backend-requests §6); missing from an older server. */
+  /** Crowns that moved and bounties paid by this write; missing from an older server. */
   status?: GameStatus;
 }
 
-/** A crown (backend-requests §6): the Taj is `medal1`. */
+/** A crown: the Taj is `medal1`. */
 export type CrownKind = 'medal1' | 'medal2' | 'medal3' | 'sitara' | 'legend';
 
 export interface CrownChange {
@@ -379,7 +379,7 @@ export interface Bounty {
 export interface GameStatus {
   changes: CrownChange[];
   bounties: Bounty[];
-  /** Milestones this write created (backend-requests §6); missing from an older server. */
+  /** Milestones this write created; missing from an older server. */
   milestones?: MilestoneOut[];
 }
 
@@ -522,7 +522,7 @@ export interface SikkeResp {
   playerId: string;
   balance: number;
   lifetime: number;
-  /** Missing from a server older than the Bazaar (backend-requests §4). */
+  /** Missing from a server older than the Bazaar. */
   spent?: number;
   level: SikkeLevel;
 }
@@ -554,7 +554,7 @@ export interface GameSikkeResp {
 
 export type { Look, LookItem, LookSlot } from '@/people';
 
-/** What a player can spend (backend-requests §4); shown as 0 and blocks buying when negative. */
+/** What a player can spend; shown as 0 and blocks buying when negative. */
 export interface Balance {
   earned: number;
   spent: number;
@@ -607,7 +607,7 @@ export interface PurchaseResp {
   balance: Balance;
 }
 
-/** An item sent to a player (backend-requests §5); the receiver owns it at once, `openedAt` marks it shown. */
+/** An item sent to a player; the receiver owns it at once, `openedAt` marks it shown. */
 export interface Gift {
   id: string;
   item: { id: string; v: number };
@@ -618,8 +618,8 @@ export interface Gift {
 }
 
 /**
- * A group milestone (`group:spades:100`, `n` the count) or a first (`first:spades:boston`, `n` null), app-wide
- * (backend-requests §6). `game` is null for the all-games count.
+ * A group milestone (`group:spades:100`, `n` the count) or a first (`first:spades:boston`, `n` null), app-wide.
+ * `game` is null for the all-games count.
  */
 export interface MilestoneOut {
   key: string;

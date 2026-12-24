@@ -12,7 +12,7 @@ import { crownBanner, type CrownBanner } from './crownBanner';
 export const NEWS_MS = MOMENT_MAX_MS - 200;
 
 /**
- * The server's crown changes and bounties on every other phone at the table (backend-requests §6): "Naya Badshah",
+ * The server's crown changes and bounties on every other phone at the table: "Naya Badshah",
  * "+40 🪙 bounty". A Moment on the page's queue, so it waits while a screen takes a bid or a result
  * and never overlaps another show; the table device already showed its own (`local`), so it skips those. A tap on
  * the banner or Escape closes it; reduced motion shows it still for the same time.

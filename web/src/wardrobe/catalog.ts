@@ -1,7 +1,7 @@
 import type { CatalogItem, Look, LookItem, Rarity, SetId, Slot } from './types';
 
 /**
- * The Wardrobe's catalogue (REWARDS-PLAN §4.4, backend-requests.md §3). The app owns it; the backend copies
+ * The Wardrobe's catalogue. The app owns it; the backend copies
  * `contract/fixtures/wardrobe-catalog.json` (catalog.export.test.ts) and keeps a parity test.
  */
 

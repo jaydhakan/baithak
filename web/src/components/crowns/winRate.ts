@@ -1,5 +1,5 @@
 /**
- * The table's crowns for a game ranked on win rate (Spades, Kaali Teeri, Ishaara; backend-requests §1): the board
+ * The table's crowns for a game ranked on win rate (Spades, Kaali Teeri, Ishaara): the board
  * before this game, from the server signed in or this device's finished games signed out, and the game as it stands.
  */
 import { MARK_OF, type Mark } from '@/progression/banter';

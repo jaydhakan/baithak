@@ -327,7 +327,7 @@ describe('appearance, preferences and the active game', () => {
   });
 });
 
-describe('wardrobe, bazaar, gifts and milestones (backend-requests §3–§6)', () => {
+describe('wardrobe, bazaar, gifts and milestones', () => {
   const BAL = { earned: 1200, spent: 300, balance: 900 };
   const LOOK = { outfit: { id: 'jersey', v: 2, number: 7 }, frame: { id: 'neon_ring', v: 0 } };
 

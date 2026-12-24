@@ -24,7 +24,7 @@ Backend for Baithak (https://play.vectanix.com), the scorekeepers for Kachuful, 
 - Routes: thin, async, no business logic or DB access. Parse input, call one service method, return a schema.
 - Services: use cases - transactions, permissions, orchestration. No FastAPI imports (jobs call them too).
 - Repositories: SQL only, no business rules.
-- Domain: pure rules over the game JSON, mirroring the app's TypeScript `src/domain`. Every derived number comes from it.
+- Domain: pure rules over the game JSON, mirroring the app's TypeScript (`../web/src/games/<game>/domain`). Every derived number comes from it.
 - **Ishaara is server-run** (`app/domain/ishaara`, `services/ishaara_*`): the server deals the key with `secrets`, keeps it only in `ishaara_keys`, and applies every action through `apply_action` under a row lock (`actionId` idempotent, `rev` checked, 409 `stale`, 403 `not_your_turn`, 422 `invalid_action {reason}`). The key never goes into `payload`, `summary`, SSE, bootstrap, logs or error bodies; only `GET /api/ishaara/games/{id}/key` returns it, to the two clue-giver accounts. Live events reuse the hub's channel with `kind: 'ishaara'`.
 - **Spades has two kinds.** `spades` is table mode, synced like Kaali Teeri (`services/spades_games`). `spades-online` is server-run (`app/domain/spades`, `services/spades_tables`, `spades_store`, `spades_state`): the service draws and deals with `secrets.SystemRandom` and passes them to `apply_action` (the domain never randomises); hands live only in `spades_hands`; every action runs under the row lock (`actionId` idempotent; `rev` checked except for `timeout`, which the domain settles, and `react`, which is never stored). A hand's or game's end commits the table (state, action, board rows, counters) first; `spades_tables.progress_after` then runs the progression in its own transaction, and a failure there is logged, never undoes the action, and is repaired by the recompute jobs its docstring names. With the timer off a seat is timed out 60 s after it was last seen: `POST .../seen` from its phone, its actions, its stream opening, and its stream's pings only while its phone hasn't sent `seen` in the last 60 s. Nothing leaves the server but `view_for` output per viewer: never `payload` raw (an early Blind Nil is in it), and share links get `spades_state.public_table`. Live followers are keyed by account, not seat (`table_stream` maps presence onto seats), so a seat move can't hand anyone another seat's frame. Boards for both kinds read `spades_game_players`, written only when a game finishes (a cancelled one writes nothing).
 
@@ -136,8 +136,7 @@ logger = get_logger(__name__)
 - Never edit an applied migration. Data migrations are separate revisions from schema ones.
 
 ## Domain & Parity
-- The app's TypeScript `src/domain` is the reference. Golden fixtures in `tests/fixtures/` must all pass; never edit a fixture to make a test pass - report the mismatch to Jay.
-- Until the app exports `contract/fixtures`, fixtures are hand-written from the domain rules and marked `"source": "hand-written"`.
+- The app's TypeScript (`../web/src/games/<game>/domain`) is the reference. Golden fixtures in `tests/fixtures/` must all pass; never edit a fixture to make a test pass - report the mismatch to Jay.
 - Game rules and scoring never change without a failing test first. Domain tests come before domain code.
 
 ## Security
@@ -171,8 +170,7 @@ logger = get_logger(__name__)
 ## Delivery
 - Touch only the files a change needs and mirror existing patterns. Never mix a refactor with a behaviour change.
 - Never deploy to production, run `seed-admin` on production, or touch CI secrets unless Jay asks.
-- **Progress:** after every milestone, tell Jay where the build stands as a percentage, using these weights (cumulative): B0 5% · B1 15% · B2 23% · B3 33% · B4 45% · B5 59% · B6 71% · B7 80% · B8 90% · B9 96% · B10 100%.
-- Jay deploys. There is **no staging** (2026-11-01): one production environment, and every push to `main` deploys there after CI, so `make verify` must be green before every push. `deploy/` and `.github/workflows/` are the source of truth for how it runs; keep them in step with any change that affects deployment, and tell Jay what he must do on the VPS.
+- Jay deploys. There is **no staging** (2026-11-01): one production environment, and every push to `main` deploys there after CI, so `make verify` must be green before every push. `deploy/` and the root's `.github/workflows/` are the source of truth for how it runs; keep them in step with any change that affects deployment, and tell Jay what he must do on the VPS.
 
 ## Pre-Submit Checklist
 1. `make verify` green; new migration applies and downgrades cleanly

@@ -102,7 +102,7 @@ export interface SpWho {
   emoji: string;
   color: string;
   photoUrl?: string | null;
-  /** What they wear (backend-requests §3); missing from an older server. */
+  /** What they wear; missing from an older server. */
   look?: Look | null;
 }
 

@@ -4,9 +4,9 @@ name: Web CI
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/web-ci.yml']
+    paths: ["web/**", ".github/workflows/web-ci.yml"]
   pull_request:
-    paths: ['web/**', '.github/workflows/web-ci.yml']
+    paths: ["web/**", ".github/workflows/web-ci.yml"]
   workflow_call:
     inputs:
       skip_e2e:

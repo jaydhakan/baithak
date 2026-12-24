@@ -20,7 +20,7 @@ export interface IshaaraRules {
 export interface Seated extends Player {
   team: Team;
   role: Role;
-  /** What the seat's player wears, from the server (backend-requests §3); missing from an older one. */
+  /** What the seat's player wears, from the server; missing from an older one. */
   look?: Look | null;
 }
 

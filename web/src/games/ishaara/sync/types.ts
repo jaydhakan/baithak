@@ -15,7 +15,7 @@ import type {
 } from '../domain';
 import type { PlayerSummary } from '@/sync/types';
 
-/** The /api/ishaara/* shapes (backend-requests.md §3–§5). Times are epoch ms. */
+/** The /api/ishaara/* shapes. Times are epoch ms. */
 
 /** `team` is the team this account gives clues for, if any. */
 export interface IshaaraMe {

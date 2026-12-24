@@ -127,7 +127,7 @@ export function ActivityPage({ game }: { game?: GameId | 'all' }) {
 const progOf = (a: Activity, own: GameProgression) =>
   !a.gameKind || a.gameKind === own.id ? own : (peekProgression(a.gameKind) ?? null);
 
-/** A gift opened or a milestone reached (backend-requests §5, §6), or null for any other kind. */
+/** A gift opened or a milestone reached, or null for any other kind. */
 function rewardLine(a: Activity): [string, string] | null {
   if (a.kind === 'milestone') {
     const l = ms.line(String(a.data.key ?? ''), typeof a.data.n === 'number' ? a.data.n : null);

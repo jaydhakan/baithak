@@ -1,5 +1,5 @@
 /**
- * The Wardrobe and the Bazaar for the in-memory API (backend-requests.md §3–§4): owned items, the worn and saved
+ * The Wardrobe and the Bazaar for the in-memory API: owned items, the worn and saved
  * looks, spending and the weekly stock. Spends and purchases are append-only here as on the server; level gifts and
  * honours are derived on read. Test controls: `POST /api/__mock/sikke` grants Sikke, `POST /api/__mock/bazaar/clock`
  * moves the Bazaar's clock (for the next week's stock).

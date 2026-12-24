@@ -3,7 +3,7 @@ import { started } from '@/games/ishaara/domain/__fixtures__/kit';
 import { eventsUrl, gameOfError, ishEp, reasonOf } from './endpoints';
 import type { IshaaraGameOut } from './types';
 
-/** The client's paths, methods, headers and error handling for each Ishaara route (backend-requests.md §3). */
+/** The client's paths, methods, headers and error handling for each Ishaara route. */
 type Call = [string, RequestInit];
 function serve(status: number, body?: unknown) {
   const f = vi.fn(

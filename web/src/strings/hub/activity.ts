@@ -7,7 +7,7 @@ export const activity = {
   finished: (name: string, pts: string) => `${name} won a game${pts ? ` · ${pts}` : ''}`,
   joined: (name: string) => `${name} joined`,
   season: (m: string) => `Season ${m} closed`,
-  /** A crown that changed hands (backend-requests §6): a medal, the Sitara, the Legend. */
+  /** A crown that changed hands: a medal, the Sitara, the Legend. */
   crown: {
     medal: (to: string, title: string, n = 1) =>
       n > 1 ? `${to} are the new ${title}s` : `${to} is the new ${title}`,

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { apiAs, freshBackend, signIn } from './backend';
 import { seedGame } from './fixtures';
 
-// Baithak Wrapped for the night from the server (backend-requests §7): ended by hand, then told as a story.
+// Baithak Wrapped for the night from the server: ended by hand, then told as a story.
 freshBackend();
 test.use({ reducedMotion: 'no-preference' });
 const uniq = () => Math.random().toString(36).slice(2, 7);

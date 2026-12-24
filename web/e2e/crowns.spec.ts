@@ -3,7 +3,7 @@ import { ACCOUNTS, apiAs, freshBackend, signIn, type Who } from './backend';
 import { seedGame } from './fixtures';
 import { btn } from './helpers';
 
-// The server's crown news (backend-requests §6): games scored on another phone make a new Badshah, and Riya, seated
+// The server's crown news: games scored on another phone make a new Badshah, and Riya, seated
 // at that table, hears it on her own phone as a banner, then finds it in the feed.
 freshBackend();
 const uniq = () => Math.random().toString(36).slice(2, 7);

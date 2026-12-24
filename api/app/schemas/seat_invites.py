@@ -1,4 +1,4 @@
-"""Seat invites and the circle they are sent to (backend-requests 2026-11-16, §1-§2)."""
+"""Seat invites and the circle they are sent to."""
 
 import uuid
 from typing import Literal

@@ -7,7 +7,7 @@ EXPORT_FIXTURES=1 npx vitest run src/games/kachuful/domain/fixtures.export.test.
 ```
 
 Without `EXPORT_FIXTURES`, the same test fails if these files no longer match the rules, so they cannot drift from
-what the app does. Copy `fixtures/` into the backend's `tests/fixtures/`.
+what the app does. Copy `fixtures/` to `api/tests/fixtures/` and note it in its `VERSION.md`.
 
 ## Files
 

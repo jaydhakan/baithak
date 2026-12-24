@@ -154,7 +154,7 @@ function ServerStory({ d, players }: { d: NightData; players: PlayerSummary[] })
   return deck(nightSlides(d, who, serverSlides(d, who)));
 }
 
-/** One night as the server counted it, on every phone that sat (backend-requests §7). */
+/** One night as the server counted it, on every phone that sat. */
 function ServerNight({ id }: { id: string }) {
   const r = useRemote(`night:${id}`, (o) => ep.night(id, o));
   const d = r.data?.data ?? null;

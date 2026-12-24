@@ -44,7 +44,7 @@ export const night = {
   },
 };
 
-/** The server's nights (backend-requests §7): the list on every phone that sat, End the night, and "ready". */
+/** The server's nights: the list on every phone that sat, End the night, and "ready". */
 export const nights = {
   title: 'Your nights',
   counting: 'Your night is being counted…',

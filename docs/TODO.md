@@ -1,7 +1,7 @@
 # To do
 
-The open work for the app (`web/`, unless an item says otherwise) and the API, in one place. Add an item when something is left undone, and remove it when it is done
-(built, tested, committed). Keep each item short: what, why it matters, and where to start.
+The open work, in one place. Paths are under `web/` unless an item says API. Add an item when something is left undone,
+and remove it when it is done (built, tested, committed). Keep each item short: what, why it matters, where to start.
 
 ## Performance
 
@@ -10,17 +10,13 @@ The open work for the app (`web/`, unless an item says otherwise) and the API, i
   and Kachuful's root. The shared strings are one module per section and Kachuful's domain is imported per module
   (lint bans both barrels); Home's signed-in strips and the medals provider load after first paint. Every page still
   carries React (43.7) and Framer Motion with layout and drag (40.5) before its first render, so the phone's next
-  feature will likely go over: the next saving is Framer Motion's first-paint cost. Not run: the full e2e suite
-  (`npm run test:e2e`) and Lighthouse on the landing page and /kachuful.
+  feature will likely go over: the next saving is Framer Motion's first-paint cost. Not run: Lighthouse on the landing
+  page and /kachuful.
 
 ## Player photos
 
-Fixed and deployed 2026-12-07: a face whose player the registry doesn't know asks `GET /api/players/photos`
-(`sync/photos.ts`).
-
 - **The share image the app draws** (`lib/shareImage.ts`) is emoji only; the server's OG image draws photos.
-- **Not verified:** on a real phone or a throttled connection, before and after. Checked: unit tests, and the route
-  through the dev server against a local backend, signed out (one request for three faces, ~100 ms).
+- **Not verified:** photos of players the phone doesn't know (`sync/photos.ts`), on a real phone or a slow connection.
 
 ## Platform (Baithak)
 
@@ -28,8 +24,6 @@ The name Baithak is final for now (decided 2026-11-13). The full platform plan i
 `git show 394db84:docs/PLATFORM-PLAN.md`.
 
 - **Art:** theme-aware tile art beyond the landing tiles, and Kachuful's preview image redrawn (plan §7).
-- **Renamed to Baithak 2026-12-07:** cookie `session`, header
-  `X-Requested-With: fetch`, database `baithak_production`. On-device keys (`kachuful.*`) and the game kind stay.
 
 ## Seat invites
 
@@ -67,7 +61,7 @@ Sound for Kachuful and Kaali Teeri is built (`src/fx`, `docs/codebase/ARCHITECTU
 
 ## Design audit follow-ups
 
-What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept untracked at the repo root).
+What the 2026-11-15 design audit left open (the IDs are the audit's; it was never committed).
 
 - **ISH-F27, the key's alert colour:** the clue phone uses `text-key-alert` for a lost link, a refused send and the
   last ten seconds. Give each meaning its own token or mark (`screens/clue/KeyView.tsx`, `KeyParts.tsx`).
@@ -107,7 +101,7 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
   - Check the white card faces' hairline edge on Editorial Paper, and the drop slot and "Your turn" pill in the light
     themes (only the default theme was looked at).
   - Production logs: look for `live viewer queue full` around the 2026-11-18/19 playtest; it confirms or rules out the
-    backend cause fixed by the queue change (backend branch `fix/live-queue-newest`, not yet deployed).
+    cause that the API's queue change has since fixed (`api/app/live/hub.py`).
   - The bid pad still covers part of the side seats on short felts (the strip carries every bid); the partner seat
     is asserted uncovered only at 390x844 and 430x932.
   - Auto-play of a lone legal card (setting) has only fake-timer unit tests, no e2e.
@@ -122,8 +116,7 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
   - Haptics are untested on a real Android phone.
 - **Phone notifications (idea):** Web Push for "It's your turn" and "X invited you" (`pywebpush` already approved;
   iPhone only in the installed PWA).
-- **Seat invites:** a host who reloads loses Ishaara's "can't make it" (no host-side read of sent invites), and the
-  server's circle leaves out games the user scored but didn't sit in.
+- **Seat invites:** the server's circle leaves out games the user scored but didn't sit in.
 
 ## Achievements and awards
 
@@ -178,26 +171,21 @@ The whole plan is built (finished 2026-11-24 on `feat/rewards-finish`):
 Out by the plan's cut line: the voice pack, Player Cards, the Mausam track, the crew's room and the ticker. The
 Kursi was removed on purpose.
 
-- **Production: the `close-nights` timer is missing.** Done on 2026-11-23 (release `29fa8039ddfc`): migrations to
-  0027, `recompute-crowns`, `close-nights --all` (15 nights), `recompute-sikke` (30 players). Still to add on the VPS:
-  `kachuful-close-nights@.service` and `.timer` every 30 minutes, beside `close-day`'s units (the repo has no units);
-  until then nights close only when someone ends one.
 - **Kursi removal, stale night totals:** 0026 strips the Kursi from closed nights and re-sums their Sikke, but bounties
   once paid for beating a Kursi holder go only with `recompute-sikke`, after it; a closed night's stored total keeps
   them until one of its games is written again (`close-nights --all` skips stored nights). Needs a re-settle option
-  on `close-nights` (a backend request) if any such bounty was paid in production.
+  on `close-nights` if any such bounty was paid in production.
 - **Sikke tuning:** run `recompute-sikke --dry-run` on production data, then tune `LEVELS` and the prices (re-export
-  `contract/fixtures/sikke-rules.json` and copy it to the backend's `tests/fixtures`).
-
+  `contract/fixtures/sikke-rules.json` and copy it to `api/tests/fixtures`).
 - **Not checked on a real phone or with motion on frame by frame** (e2e covers presence, reduced motion).
 - **Banter tuning (Jay, after a real night):** Kachuful's lines first; the other games' tables (`games/<game>/domain/
 banter.ts`) and lines are new and untested at a table. The other games have no e2e for a medallist's name or a
   line (unit and component tests only); Kaali Teeri has no e2e seeding helper for its archive.
 - **Live page:** a signed-in spectator sees the medals on the standings; banter isn't shown, and a
-  signed-out spectator sees none (`GET /api/medals` needs a sign-in; a public read would be a backend request).
+  signed-out spectator sees none (`GET /api/medals` needs a sign-in; that needs a public route in the API).
 - **Festival days (`src/fx/festival.ts`):** Kachuful's round 1 deal only. Lunar dates are listed through 2028 (Eid's
   tentative): add 2029's before the end of 2028.
-- **Crown news (backend-requests §6), app side:** the banner on the other phones (`components/crowns/CrownNews.tsx`),
+- **Crown news, app side:** the banner on the other phones (`components/crowns/CrownNews.tsx`),
   bounty chips on Kachuful's winner screen, crown and night rows in the feed, and round 1's "Beat Riya: +40 🪙".
   Seen in a browser on the mock (2026-11-21): the winner screen's chip and round 1's line at 390×844. Without an e2e:
   the chips and the line (unit tests only), the banner in the three other themes and on a tablet or laptop. The mock
@@ -213,7 +201,7 @@ banter.ts`) and lines are new and untested at a table. The other games have no e
   are fine (~40 ms median). What's left in a game's end: milestones re-rank every finished game (~55 ms), career
   achievements (~45 ms), Sikke's streak replay. Run `make perf` on a quieter machine before deciding; milestones
   need incremental bookkeeping to drop further.
-- **Nights (backend-requests §7), app side:** the server's Wrapped on `NightPage` (`?open=night&id=`), Your nights
+- **Nights, app side:** the server's Wrapped on `NightPage` (`?open=night&id=`), Your nights
   with End the night, and "Your night is ready" on Me and the landing page. The mock groups every game as one
   table. `e2e/rewards-responsive.spec.ts` covers them on phones, a tablet and a laptop. `e2e/nights.spec.ts` skips on a
   reused mock server once tonight was ended (every recent game joins that night).
@@ -244,5 +232,12 @@ banter.ts`) and lines are new and untested at a table. The other games have no e
 
 ## Repo
 
+- **Link previews show the landing page for every game.** The build writes `kachuful/index.html` and so on with their own
+  titles and images, but nginx on the VPS falls straight back to `/index.html` (seen 2026-12-24). Change `try_files` in
+  `/etc/nginx/sites-available/internal-backend` (`docs/codebase/HOSTING.md`).
+- **The golden fixtures exist twice:** `web/contract/fixtures` and `api/tests/fixtures` (101 identical files). Let the
+  API's tests read the app's copy, so no one has to copy them.
+- **A failing e2e suite does not stop a deploy.** It failed unseen from mid-November to 24 December 2026. Now that it
+  runs in four parts, decide whether `deploy.yml` should wait for it.
 - **The installed app is portrait-only** (`orientation: 'portrait'` in the manifest in `vite.config.ts`) although
   every screen has a landscape layout. Decide whether to lift it.
