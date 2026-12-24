@@ -156,15 +156,7 @@ test-results/
 .env.*
 !.env.example
 .DS_Store
-reports/**/*.png
-reports/parity/proto-dist/
-reports/parity/app-dist/
-reports/lighthouse/*.json
-reports/responsive/raw/
+# Written by tools/ and the e2e audit.
+reports/
 screenshots/
 dist-profile/
-reports/lighthouse/*.html
-
-
-# Agent worktrees
-.claude/worktrees/

@@ -151,7 +151,7 @@ const preloadShell = (): Plugin => ({
 
 /**
  * Writes .br and .gz beside every text file in the build, at the strongest settings, for nginx's brotli_static and
- * gzip_static (reports/perf/hosting.md): ~22% smaller than on-the-fly gzip and no CPU per request. The service
+ * gzip_static (docs/codebase/HOSTING.md): ~22% smaller than on-the-fly gzip and no CPU per request. The service
  * worker's precache globs name their extensions, so it never picks these up.
  */
 const precompress = (): Plugin => {
