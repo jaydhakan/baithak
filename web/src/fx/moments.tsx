@@ -308,12 +308,6 @@ export function useHoldMoments(on: boolean) {
   useEffect(() => (on ? q.hold() : undefined), [q, on]);
 }
 
-/** The Moment on screen, for a screen that dims or holds something while it plays. */
-export function useCurrentMoment(): MomentSpec | null {
-  const q = useMoments();
-  return useSyncExternalStore(q.subscribe, () => q.current);
-}
-
 /** While a Moment holds the screen, a tap anywhere or Escape skips it; Beats leave the table to the players. */
 function MomentSkipLayer({ queue }: { queue: MomentQueue }) {
   const cur = useSyncExternalStore(queue.subscribe, () => queue.current);

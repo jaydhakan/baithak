@@ -326,8 +326,6 @@ export const LADDERS: Ladder[] = [
   ladder('crew', 'crew', [10, 25]),
 ];
 
-export const LADDER_OF = new Map(LADDERS.flatMap((l) => l.codes.map((c) => [c, l] as const)));
-
 /**
  * Each ladder's count for one player, counted the way the achievements above are earned: longest made and
  * missed runs, longest run of wins, ended games, done rounds, bids made, points gained in rounds, opponents.

@@ -77,8 +77,6 @@ export interface Facts {
   people: Map<string, { playerId: string; name: string; emoji: string; color: string }>;
 }
 
-export const doneAtOf = (g: Game, i: number): number => g.rounds[i]?.doneAt ?? g.updatedAt;
-
 /**
  * When a game ended: its finish time, or for a game idle for a day with a round done, its last round (like the
  * server's auto-end). Null while it can still be played.

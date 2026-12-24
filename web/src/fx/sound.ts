@@ -108,7 +108,6 @@ let armed = false;
 export const setSoundMode = (m: SoundMode) => {
   mode = m;
 };
-export const soundMode = () => mode;
 
 type AudioCtor = typeof AudioContext;
 function audio(): AudioContext | null {

@@ -1,5 +1,5 @@
 import { rankValue } from './cards';
-import type { Card, Play, Seat, Suit } from './types';
+import type { Play, Seat, Suit } from './types';
 
 export const ledSuit = (trick: readonly Play[]): Suit | null => trick[0]?.card.suit ?? null;
 
@@ -13,6 +13,3 @@ export function trickWinner(plays: readonly Play[]): Seat {
   }
   return best.seat;
 }
-
-/** Any spade played breaks spades: one can only be led once broken or from an all-spade hand, both of which count. */
-export const breaksSpades = (card: Card, broken: boolean) => !broken && card.suit === 'spades';

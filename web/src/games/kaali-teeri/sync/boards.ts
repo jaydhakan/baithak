@@ -1,14 +1,7 @@
 import { useSession, signedInAs } from '@/sync/session';
 import { useRemote, type Remote } from '@/sync/useRemote';
 import { ktEp } from './endpoints';
-import type {
-  KtGameSummary,
-  KtHeadToHeadResp,
-  KtLeaderboard,
-  KtPeriod,
-  KtSort,
-  KtStatsResp,
-} from './types';
+import type { KtHeadToHeadResp, KtLeaderboard, KtPeriod, KtSort, KtStatsResp } from './types';
 
 /**
  * Kaali Teeri's online boards for the hub pages: the server's numbers over every synced game, cache first (the last
@@ -37,9 +30,3 @@ export const useKtPlayerStats = (playerId: string | null): KtBoard<KtStatsResp> 
 /** Head-to-head across the games both sat in (the domain's headToHead, plus both players). */
 export const useKtHeadToHead = (a: string | null, b: string | null): KtBoard<KtHeadToHeadResp> =>
   useBoard(a && b && a !== b ? `kt:vs:${a}:${b}` : null, (o) => ktEp.vs(a!, b!, o));
-
-/** The newest 200 games a player sat in (summaries; open one with fetchKtGame from ./engine). */
-export const useKtPlayerGames = (playerId: string | null): KtBoard<KtGameSummary[]> =>
-  useBoard(playerId && `kt:games:${playerId}`, (o) =>
-    ktEp.playerGames(playerId!, null, o).then((p) => p.items),
-  );

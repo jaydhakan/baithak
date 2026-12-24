@@ -32,16 +32,6 @@ export interface GameMock {
   months(ctx: MockCtx): string[];
   /** The game's own feed items (a finished game, say), newest first. */
   activity?(ctx: MockCtx): Omit<Activity, 'id'>[];
-  /** Every seat of every finished game (resolved ids), for medals, the Sitara and places (backend-requests §1). */
+  /** Every seat of every finished game (resolved ids), for medals, the Sitara and places. */
   facts?(ctx: MockCtx): PlayerGameFact[];
 }
-
-/** A game with nothing to show yet. */
-export const emptyMock = (minGames: number): GameMock => ({
-  minGames,
-  achievements: () => [],
-  ladders: () => ({}),
-  daily: () => [],
-  season: (_ctx, month) => ({ season: month, standings: [], awards: [] }),
-  months: () => [],
-});

@@ -199,8 +199,6 @@ export const KT_ACHIEVEMENTS: AchievementDef[] = hide(
   ['brick_wall', 'lone_wolf'],
 );
 
-export const MOMENT_CODES = KT_ACHIEVEMENTS.filter((a) => a.group === 'moment').map((a) => a.code);
-
 /** "80% of the deck": 200 with one deck, 400 with two. */
 export const bigBid = (deck: number) => (deck * 4) / 5;
 

@@ -1,4 +1,4 @@
-import { SEATS, nextSeat, partnerOf } from './seats';
+import { SEATS, partnerOf } from './seats';
 import type { Seat, SpRules } from './types';
 
 export const MAX_BID = 13;
@@ -9,7 +9,6 @@ export function bidOrder(dealer: Seat): Seat[] {
   return SEATS.map((_, i) => ((dealer + 1 + i) % 4) as Seat);
 }
 
-export const firstToAct = (dealer: Seat) => nextSeat(dealer);
 export const nilAllowed = (r: SpRules) => r.nil;
 export const blindAllowed = (r: SpRules) => r.nil && r.blindNil;
 

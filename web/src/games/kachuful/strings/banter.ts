@@ -4,15 +4,6 @@ import type { Mark } from '@/progression/banter';
 
 type Line = (who: string, other: string) => string;
 
-/** How a holder is named in a line: their title, or the Sitara's own phrase. */
-export const markName: Record<Mark, (name: string) => string> = {
-  gold: (n) => `Badshah ${n}`,
-  silver: (n) => `Wazir ${n}`,
-  bronze: (n) => `Senapati ${n}`,
-  sitara: (n) => `Aaj ka Sitara ${n}`,
-  legend: (n) => `Legend ${n}`,
-};
-
 /** Lines about the Badshah (the first, most-heard set). */
 const gold: Partial<Record<BanterKind, Line[]>> = {
   soleMiss: [

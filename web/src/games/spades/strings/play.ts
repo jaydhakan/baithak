@@ -458,5 +458,3 @@ export const play = {
     },
   },
 } as const;
-
-export type PlayStrings = typeof play;

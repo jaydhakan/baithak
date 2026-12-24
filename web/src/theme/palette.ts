@@ -1,12 +1,10 @@
-import { COLOR_VARS, GRADIENTS, type ColorName } from './colors';
+import { COLOR_VARS, type ColorName } from './colors';
 import { COLORS } from '@/people/avatars';
 
 /** Every colour by name, as a CSS value that follows the active theme. For DOM styles; a canvas needs `cssColor`. */
 export const palette = Object.fromEntries(
   Object.entries(COLOR_VARS).map(([k, v]) => [k, `var(--${v})`]),
 ) as Record<ColorName, string>;
-
-export const gradients = GRADIENTS;
 
 /** A theme colour resolved to a concrete value, for canvas drawing, which cannot read CSS variables. */
 export function cssColor(name: ColorName, el: Element = document.documentElement): string {

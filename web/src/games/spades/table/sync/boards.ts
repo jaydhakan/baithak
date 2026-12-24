@@ -1,14 +1,7 @@
 import { useSession, signedInAs } from '@/sync/session';
 import { useRemote, type Remote } from '@/sync/useRemote';
 import { spEp } from './endpoints';
-import type {
-  SpHeadToHeadResp,
-  SpLeaderboard,
-  SpPeriod,
-  SpPlayerGame,
-  SpSort,
-  SpStatsResp,
-} from './types';
+import type { SpHeadToHeadResp, SpLeaderboard, SpPeriod, SpSort, SpStatsResp } from './types';
 
 /**
  * Spades' online boards (both kinds): the server's numbers over every synced game, cache first (the last answer shows
@@ -37,9 +30,3 @@ export const useSpPlayerStats = (playerId: string | null): SpBoard<SpStatsResp> 
 /** Two players as partners and as opponents. */
 export const useSpHeadToHead = (a: string | null, b: string | null): SpBoard<SpHeadToHeadResp> =>
   useBoard(a && b && a !== b ? `sp:vs:${a}:${b}` : null, (o) => spEp.vs(a!, b!, o));
-
-/** The newest 200 games a player sat in, both kinds (open a table-mode one with fetchSpGame from ./engine). */
-export const useSpPlayerGames = (playerId: string | null): SpBoard<SpPlayerGame[]> =>
-  useBoard(playerId && `sp:games:${playerId}`, (o) =>
-    spEp.playerGames(playerId!, null, o).then((p) => p.items),
-  );

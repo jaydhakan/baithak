@@ -38,8 +38,6 @@ export const Avatar = ({ p, s, className = '', style }: AvatarProps) => (
 
 export { rankTone } from '@/components/ui/rankTones';
 
-export const totalTone = (v: number) => (v < 0 ? 'text-[var(--neg-tx)]' : '');
-
 /**
  * The trump in the middle of the large-screen table, sized in table units (--s) rather than by the box's width: the
  * wide oval is short for its width, so a width-based size would reach the seats when the table is small.

@@ -3,7 +3,6 @@ import {
   gameTotals,
   handLines,
   isNil,
-  nilRange,
   partnerOf,
   scoreHand,
   seatsOf,
@@ -120,7 +119,3 @@ export function minBidNote(g: SpGame, h: SpHand, seat: Seat): { partner: Seat; p
     return null;
   return { partner: p, pb };
 }
-
-/** The range a Nil bidder's stepper allows. */
-export const nilBounds = (h: SpHand, seat: Seat, e: SpEntry) =>
-  nilRange(h, seat, e.teamA, e.nilTricks);
