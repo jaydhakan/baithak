@@ -22,7 +22,7 @@ The nginx site file lives only on the server (`/etc/nginx/sites-available/intern
 - `add_header` in a location drops every one inherited from the server block, so each location repeats the security
   headers it needs.
 - The build writes one HTML file per page (`kachuful/index.html`, …) with its own title and link preview, so the
-  fallback should be `try_files $uri $uri/index.html /index.html`.
+  fallback is `try_files $uri $uri/index.html /index.html`.
 
 ## Cloudflare (Caching → Cache Rules)
 
