@@ -1,14 +1,17 @@
-name: CI
+name: API CI
 
-# main is verified by the CD workflow, which calls this one before deploying.
+# main is verified by the deploy workflow, which calls this one first.
 on:
-  push:
-    branches-ignore: [main]
   pull_request:
+    paths: ['api/**', '.github/workflows/api-ci.yml']
   workflow_call:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: api
 
 jobs:
   verify:
@@ -37,6 +40,7 @@ jobs:
         with:
           python-version: "3.12"
           enable-cache: true
+          cache-dependency-glob: api/uv.lock
 
       - name: Install dependencies
         run: uv sync --locked
