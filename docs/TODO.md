@@ -223,7 +223,7 @@ banter.ts`) and lines are new and untested at a table. The other games have no e
 ## Tests
 
 - **Going to `/ishaara` right after signing in is cut off** (`net::ERR_ABORTED`, the page stays on Kachuful) in
-  `ishaara-board.spec.ts` "a tap on the board while it waits" and `responsive.spec.ts` 844x390 Ishaara, on main too
+  `ishaara-board.spec.ts` "a tap on the board while it waits", `ishaara-clock.spec.ts` (once, 2026-12-24) and `responsive.spec.ts` 844x390 Ishaara, on main too
   (2026-11-30). Something navigates or reloads the page after sign-in; find it instead of retrying the goto.
 - **Backend backup test fails on this laptop:** `pg_dump` here is 14, the dev Postgres 16; install the 16 client.
 - **Yerba Sun moves Kachuful's table seats up about 10px** on the bidding screen at 360x780 (seen once
