@@ -21,6 +21,8 @@ export default defineConfig({
     baseURL: base,
     // Locally use the installed Chrome so no browser download is needed.
     channel: process.env.CI ? undefined : 'chrome',
+    // Headless Chromium rounds each letter to a whole pixel, so small text measures wider than on any phone.
+    launchOptions: { args: ['--font-render-hinting=none'] },
     trace: 'retain-on-failure',
     reducedMotion: 'reduce',
   },

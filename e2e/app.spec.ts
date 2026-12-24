@@ -110,6 +110,8 @@ test.describe('accessibility (axe)', () => {
   };
 
   test('home, setup, a full round and the sheets have no serious violations', async ({ page }) => {
+    // Twelve axe scans and the waits before them take about 40 s.
+    test.slow();
     await page.goto('/kachuful');
     await page.waitForTimeout(600);
     await scan(page, 'home');
