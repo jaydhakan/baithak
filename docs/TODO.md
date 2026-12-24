@@ -232,9 +232,8 @@ banter.ts`) and lines are new and untested at a table. The other games have no e
 
 ## Repo
 
-- **Two preview images may be too big for WhatsApp:** `public/games/{kaali-teeri,ishaara}/og-image.png` are 609 and
-  637 KB, and it is said to skip images over about 600 KB. Shrink them, then paste each game's link in WhatsApp (not
-  checked there since the pages got their own previews, 2026-12-24).
+- **Link previews not checked in WhatsApp:** each game has its own since 2026-12-24, all under 300 KB. Paste each game's
+  link in a new chat.
 - **The golden fixtures exist twice:** `web/contract/fixtures` and `api/tests/fixtures` (101 identical files). Let the
   API's tests read the app's copy, so no one has to copy them.
 - **A failing e2e suite does not stop a deploy.** It failed unseen from mid-November to 24 December 2026. Now that it
