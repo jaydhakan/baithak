@@ -8,8 +8,7 @@ import { request, test, type Page } from '@playwright/test';
  * limits, so those runs are serial (playwright.config.ts).
  */
 export const REAL = !!process.env.E2E_API;
-const BACKEND_DIR =
-  process.env.BACKEND_DIR ?? path.resolve(import.meta.dirname, '../../api');
+const BACKEND_DIR = process.env.BACKEND_DIR ?? path.resolve(import.meta.dirname, '../../api');
 
 export const ACCOUNTS = {
   admin: { email: 'admin@baithak.test', password: 'admin-demo', player: 'Jay' },
